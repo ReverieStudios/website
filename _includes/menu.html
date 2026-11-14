@@ -5,21 +5,16 @@
 	<ul class = "main closed">
 		<li class = "menu-toggle"><a href class = "button" = "#">close</a></li>
 		<li class = "home {% if page.id == "home" %} active{% endif %}"><a href = "/">Home</a></li>
-		<li class = "store"><a href = "#">Store</a>
-			<ul class = "store-sub">
-				<li class = "store-shopify"><a href = "https://reverie-studios-larp.myshopify.com/">Event Tickets</a></li>
-				<li class = "store-zazzle"><a href = "https://www.zazzle.com/store/reveriestudios/products">Merch &amp; Swag</a></li>
-			</ul>
-		</li>
+		<li class = "store"><a href = "https://www.zazzle.com/store/reveriestudios/products">Store</a></li>
 		<li>
 		<a href = "/about/art">About</a>
 			<ul class = "about">
 				<li {% if page.id == "about-larp" %}class = "active"{% endif %}><a href = "/about/art/">Art &amp; Larp</a></li>
-				<li {% if page.id == "team" %}class = "active"{% endif %}><a href = "/about/team/">Meet the Team</a></li>
+				<li {% if page.id == "dei" %}class = "active"{% endif %}><a href = "/about/dei/">DEI</a></li>
 				<li {% if page.id == "conduct" %}class = "active"{% endif %}><a href = "/about/conduct/">Code of Conduct</a></li>
 			</ul>
 		</li>
-		<li class = "character-creator"><a href = "https://creator.reverie.studio/">Character Creator</a></li>
+		<li class = "character-creator"><a href = "https://creator.reverie.studio/">Abstraction (Character Creator)</a></li>
 		<li {% if page.id == "contact" %}class = "active"{% endif %}>
 			<a href = "/contact/">Contact</a>
 			<ul class = "contact-sub">

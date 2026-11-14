@@ -1465,13 +1465,14 @@ Desktop
 			width: 100%;
 			display: flex;
 			justify-content: space-around;
+			background: rgba(0, 0, 0, 0.3);
+			border-radius: 0.5em;
 
 			& li {
 				flex: 0 1 auto;
 				position: relative;
 				margin: 0;
-				background: rgba(0, 0, 0, 0.3);
-				border-radius: 0.5em;
+				
 			}
 
 			& a {
@@ -1517,8 +1518,13 @@ Desktop
 			}
 		}
 
-		& ul.main li:hover {
-			background: var(--color-menu);
+		& ul.main > li:hover {
+			background: var(--color-link-main);
+			border-radius: 0.5em;
+			
+			& > a {
+				color: #000;
+			}
 		}
 
 		& ul.main li:hover > ul {
@@ -1532,7 +1538,6 @@ Desktop
 
 			& li {
 				background: var(--color-menu);
-				border-radius: 0;
 			}
 
 			& li:hover {
