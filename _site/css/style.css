@@ -26,7 +26,7 @@
 	--color-background-shade: #141415;
 
 	/* mobile nav overlay: 50% black-at-90% over background-main / text-menu */
-	--color-menu-overlay: rgba(31, 31, 33, 0.95);
+	--color-menu-overlay: #000;
 	--color-menu-overlay-border: rgba(103, 103, 109, 0.95);
 
 	/* :sizes */
@@ -1273,6 +1273,7 @@ Desktop
 @media screen and (max-width: 1024px) {
 
 	nav {
+		--border-width: 0.25rem;
 		font-family: var(--text-aux);
 		font-size: 120%;
 		align-self: center;
@@ -1300,17 +1301,17 @@ Desktop
 			color: var(--color-text-menu);
 		}
 
-		& ul.main {
+		& > ul.main {
 			display: block;
 			position: fixed;
 			right: 0;
 			top: 0;
-			height: 100%;
-			padding: 2em 1rem 0 1rem;
+			height: 100dvh;
+			padding: 2em 0 0 0;
 			width: auto;
 			z-index: 100;
 			background: var(--color-menu-overlay);
-			border-left: 0.25rem solid var(--color-menu-overlay-border);
+			background-image: linear-gradient(90deg, var(--color-menu-overlay-border) var(--border-width), var(--color-menu-overlay) var(--border-width));
 			transition: opacity 0.25s ease-in;
 
 			&.closed {
@@ -1321,21 +1322,51 @@ Desktop
 
 		& ul.main li.menu-toggle {
 			text-align: right;
+			display: flex;
+			flex-direction: row-reverse;
+			border: none;
+			background-image: none;
+			border-top: none;
+			margin: 0 0.5em 1em 0;
 		}
+		
+		ul.main a {
+			display: flex;
+			padding: 0.5em calc(var(--border-width) * 4);
 
-		& ul.main > li {
-			margin-bottom: 0.75em;
 		}
-
-		& ul.main li > ul {
-			margin-left: 0.5em;
-			margin-top: 0.5em;
-			padding-left: 0.5em;
-			border-left: 1px solid var(--color-text-main);
+		
+		ul.main li {
+			border-top: 1px solid #000;
 		}
-
-		& ul.main li > ul li {
-			margin-bottom: 0.25em;
+		
+		ul.main > li, ul.contact-sub {
+			background-image: linear-gradient(90deg, var(--color-link-main) var(--border-width), var(--color-menu-overlay-border) var(--border-width));
+		}
+		
+		ul.main li.active {
+			background-image: linear-gradient(90deg, transparent var(--border-width), var(--color-link-main) var(--border-width));
+			
+			a {
+				color: #000;
+			}
+		}
+		
+		ul.main > li:last-child {
+			border-bottom: 1px solid #000;
+		}
+		
+		ul.main ul li {
+			padding-left: calc(var(--border-width) * 2);
+		}
+		
+		ul.about li a:before {
+			display: flex;
+			content: "\21B3";
+			width: 0.75em;
+			height: 1em;
+			margin-right: 0.5em;
+			background-size: contain;
 		}
 
 		& a.facebook:before {
@@ -1359,9 +1390,15 @@ Desktop
 				content: "_";
 				color: transparent;
 				width: 1em;
-				height: 1.3em;
+				height: 1em;
 				margin-right: 0.5em;
 				background-size: contain;
+			}
+		}
+		
+		ul.main li.active {
+			a.facebook, a.discord, a.email {
+				color: var(--color-text-menu);
 			}
 		}
 	}
