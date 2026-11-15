@@ -20,7 +20,7 @@
 	--color-background-heading: #1b1b1f;
 	--color-background-footer: #191919;
 	--color-img-border: #b9b9c3; /* 80% text-main over black */
-	--color-menu: rgba(73, 73, 81, 1);
+	--color-menu: #494951;
 
 	/* 35% background-main over black -- top of the body gradient */
 	--color-background-shade: #141415;
@@ -51,7 +51,7 @@ body {
 	background-image: linear-gradient(180deg, var(--color-background-shade) 0px, var(--color-background-main) 300px, var(--color-background-main));
 	color: var(--color-text-main);
 	font-family: var(--text-main);
-	font-size: 20px;
+	font-size: 12px; /* grown at each breakpoint below */
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -96,11 +96,11 @@ p.legal {
 	margin-top: 2em;
 }
 
-ol, li {
+li {
 	margin-left: 1em;
 }
 
-section :is(ol, li) {
+section li {
 	margin-left: 1.5em;
 }
 
@@ -161,7 +161,7 @@ img {
 
 img.sub-image {
 	float: right;
-	width: clamp(25%, 33%, 50%);
+	width: 33%;
 	height: auto;
 	margin: 0 0 0.5em 0.5em;
 }
@@ -515,7 +515,6 @@ div#lightbox {
 	height: 100vh;
 	left: 100%;
 	top: 0;
-	background: black;
 	background: rgba(0, 0, 0, 0.8);
 	z-index: 1000;
 	display: flex;
@@ -1058,6 +1057,10 @@ body#neonvoid84 {
 		}
 	}
 
+	& .button {
+		font-size: 110%;
+	}
+
 	& footer {
 		background: transparent;
 	}
@@ -1144,37 +1147,42 @@ Desktop
 			margin: 0 0.5em 1em 0;
 		}
 		
-		ul.main a {
+		& ul.main a {
 			display: flex;
 			padding: 0.5em calc(var(--border-width) * 4);
 
 		}
 		
-		ul.main li {
+		& ul.main li {
 			border-top: 1px solid #000;
 		}
 		
-		ul.main > li, ul.contact-sub {
+		& ul.main > li, & ul.contact-sub {
 			background-image: linear-gradient(90deg, var(--color-link-main) var(--border-width), var(--color-menu-overlay-border) var(--border-width));
 		}
 		
-		ul.main li.active {
-			background-image: linear-gradient(90deg, var(--color-link-main) var(--border-width), var(--color-link-main) var(--border-width));
+		& ul.main li.active {
+			/* both gradient stops were the same colour at the same position */
+			background: var(--color-link-main);
 			
-			a {
+			& a {
 				color: #000;
+			}
+			
+			& a.facebook, & a.discord, & a.email {
+				color: var(--color-text-menu);
 			}
 		}
 		
-		ul.main > li:last-child {
+		& ul.main > li:last-child {
 			border-bottom: 1px solid #000;
 		}
 		
-		ul.main ul li {
+		& ul.main ul li {
 			padding-left: calc(var(--border-width) * 2);
 		}
 		
-		ul.about li a:before {
+		& ul.about li a:before {
 			display: flex;
 			content: "\21B3";
 			width: 0.75em;
@@ -1185,12 +1193,6 @@ Desktop
 
 		& a.facebook, & a.discord, & a.email {
 			display: flex;
-		}
-		
-		ul.main li.active {
-			a.facebook, a.discord, a.email {
-				color: var(--color-text-menu);
-			}
 		}
 	}
 
@@ -1322,17 +1324,6 @@ These rules are almost entirely changes to basic font sizes, grid layout, and ma
 The one exception is {body#home section#main section#events}, which has some minor decorative changes throughout.
 
 */
-
-@media screen and (min-width: 320px) {
-
-	body {
-		font-size: 12px;
-	}
-
-	body#neonvoid84 .button {
-		font-size: 110% !important;
-	}
-}
 
 @media screen and (min-width: 375px) {
 
