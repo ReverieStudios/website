@@ -147,7 +147,7 @@ a.skip-link::after {
 	padding: 1rem;
 	border-radius: 0.5rem;
 
-	& a {
+	a {
 		color: #000;
 		border-bottom: 1px solid #000;
 		font-weight: bold;
@@ -183,28 +183,28 @@ h1.hidden {
 
 section#videos {
 
-	& div.video {
+	div.video {
 		margin-bottom: 2em;
 		width: 100%;
 	}
 
-	& div.video-wrapper {
+	div.video-wrapper {
 		border: 1px solid var(--color-img-border);
 		padding: 1px;
 	}
 
-	& div.video-container {
+	div.video-container {
 		position: relative;
 		width: 100%;
 	}
 
-	& div.video-container::after {
+	div.video-container::after {
 		display: block;
 		padding-top: 56.25%;
 		content: " ";
 	}
 
-	& iframe.video {
+	iframe.video {
 		position: absolute;
 		top: 0;
 		left: 0;
@@ -217,12 +217,12 @@ section#videos {
 
 section#masthead {
 
-	& a {
+	a {
 		display: block;
 		border: none;
 	}
 
-	& img {
+	img {
 		border: none;
 		background: transparent;
 		padding: 0;
@@ -231,7 +231,7 @@ section#masthead {
 		height: auto;
 	}
 
-	& img.logo-one-line {
+	img.logo-one-line {
 		display: none;
 	}
 }
@@ -245,22 +245,22 @@ footer {
 	padding: 2em 0 1em 0;
 	background: var(--color-background-footer);
 
-	& ul {
+	ul {
 		list-style: none;
 		display: flex;
 		justify-content: center;
 		gap: 1em;
 
-		& li {
+		li {
 			margin: 0;
 		}
 
-		& a.facebook, & a.discord, & a.email {
+		a.facebook, a.discord, a.email {
 			display: flex;
 		}
 	}
 
-	& p {
+	p {
 		font-size: 80%;
 		text-align: center;
 	}
@@ -312,25 +312,25 @@ body.page {
 	padding: 2em 0 0 0;
 	column-gap: 0;
 
-	& section#masthead {
+	section#masthead {
 		grid-area: masthead;
 	}
 
-	& section#main {
+	section#main {
 		grid-area: main;
 		margin-top: 2em;
 	}
 
-	& footer {
+	footer {
 		grid-area: footer;
 	}
 
-	& nav {
+	nav {
 		grid-area: nav;
 		text-align: right;
 		margin-bottom: 1em;
 
-		& ul.main {
+		ul.main {
 			text-align: left;
 		}
 	}
@@ -345,15 +345,15 @@ body#home {
 
 	/* other layout outside of section#main defined by body.page above */
 
-	& #masthead {
+	#masthead {
 		margin-left: 1rem;
 	}
 
-	& nav {
+	nav {
 		margin-right: 1rem;
 	}
 
-	& section#main {
+	section#main {
 		display: grid;
 		grid-template:
 		"hero hero hero"
@@ -365,36 +365,36 @@ body#home {
 		column-gap: 0rem;
 	}
 
-	& section#intro {
+	section#intro {
 		grid-area: intro;
 	}
 
-	& section#community {
+	section#community {
 		grid-area: community;
 	}
 
-	& section#events {
+	section#events {
 		grid-area: events;
 	}
 
-	& section#about {
+	section#about {
 		grid-area: about;
 	}
 
-	& div.event-list {
+	div.event-list {
 		margin-bottom: 1em;
 	}
 
-	& section#events h2 {
+	section#events h2 {
 		margin-top: 1em;
 	}
 
-	& section#hero {
+	section#hero {
 
 		grid-area: hero;
 		margin: 0 0 1em 0;
 
-		& img {
+		img {
 			width: 100%;
 			height: auto;
 			padding: 1px 0;
@@ -402,14 +402,14 @@ body#home {
 		}
 	}
 
-	& div.event {
+	div.event {
 
 		border: 1px solid var(--color-img-border);
 		background: #000;
 		padding: 1px;
 		margin-bottom: 1em;
 
-		& a {
+		a {
 			position: relative;
 			display: block;
 			border: none;
@@ -427,7 +427,7 @@ body#home {
 			}
 		}
 
-		& div.blurb {
+		div.blurb {
 			position: absolute;
 			top: 0;
 			left: 0;
@@ -440,7 +440,7 @@ body#home {
 		angle and the black level, so they set those two custom properties instead
 		of restating the whole gradient. Default is 180deg at 50% black.
 		*/
-		& div.gradient {
+		div.gradient {
 			position: absolute;
 			display: block;
 			top: 0;
@@ -489,28 +489,28 @@ body#home {
 			background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.85) 75%);
 		}
 
-		& h3 {
+		h3 {
 			font-size: 2em;
 		}
 
 		&.daedalus {
 
-			& h3, & p {
+			h3, p {
 				color: #000;
 			}
 
-			& div.blurb {
+			div.blurb {
 				left: auto;
 				right: 0;
 			}
 
-			& a:after {
+			a:after {
 				background-image: url('../i/arrow-black-right.png');
 			}
 		}
 	} /* end div.event */
 
-	& div.event img {
+	div.event img {
 		width: 100%;
 		height: auto;
 		border: none;
@@ -533,7 +533,7 @@ div#lightbox {
 	flex-direction: column;
 	justify-content: center;
 
-	& div#controls, & div.caption {
+	div#controls, div.caption {
 		flex: 0 0 auto;
 		margin-bottom: 10px;
 	}
@@ -548,7 +548,7 @@ div#lightbox {
 	still lets it shrink into whatever the controls and caption leave, which
 	is what lets tall images use the full height on mobile.
 	*/
-	& div.content {
+	div.content {
 		background: transparent;
 		flex: 0 1 auto;
 		min-height: 0;
@@ -556,7 +556,7 @@ div#lightbox {
 		justify-content: center;
 		margin-bottom: 0.5em;
 
-		& img {
+		img {
 			max-width: 100%;
 			max-height: 100%;
 			object-fit: contain;
@@ -566,7 +566,7 @@ div#lightbox {
 		}
 	}
 
-	& div#controls {
+	div#controls {
 		display: flex;
 		gap: 3em;
 		justify-content: center;
@@ -575,7 +575,7 @@ div#lightbox {
 		background: #000;
 		padding: 1em 0;
 
-		& a {
+		a {
 			flex: 0 0 auto;
 			position: relative;
 			width: 2em;
@@ -613,12 +613,12 @@ div.gallery {
 	grid-template-columns: 1fr 1fr;
 	gap: 1rem;
 
-	& a, & img {
+	a, img {
 		user-select: none;
 		-webkit-tap-highlight-color: rgba(255, 255, 255, 0);
 	}
 
-	& div.image img {
+	div.image img {
 		width: 100%;
 		height: auto;
 	}
@@ -628,14 +628,14 @@ div.gallery {
 
 body#team {
 
-	& h4 {
+	h4 {
 		font-family: var(--text-main);
 		font-weight: normal;
 		text-transform: none;
 		margin-bottom: 0.25em;
 	}
 
-	& ul.staff-info {
+	ul.staff-info {
 		font-family: var(--text-aux);
 		display: flex;
 		flex-wrap: wrap;
@@ -643,31 +643,31 @@ body#team {
 		list-style: none;
 		margin: 0 0 1em 0;
 
-		& li {
+		li {
 			margin: 0; 
 		}
 		
-		& li:nth-child(2) {
+		li:nth-child(2) {
 			&:after {
 				margin-left: 0.5em;
 				content: '\2022';
 			}
 		}
 
-		& li:first-child {
+		li:first-child {
 			font-weight: bold;
 			flex: 0 0 100%;
 		}
 	}
 
-	& div#principals {
+	div#principals {
 
 		display: grid;
 		grid-template-columns: 1fr;
 		row-gap: 0em;
 		column-gap: 0em;
 
-		& div.staff {
+		div.staff {
 			margin-top: 1em;
 		}
 	}
@@ -681,7 +681,7 @@ body#about-larp blockquote {
 	padding: 0.5em 0 0.5em 1em;
 	border-left: 1px solid var(--color-text-main);
 
-	& p:last-child {
+	p:last-child {
 		margin-bottom: 0;
 	}
 }
@@ -707,15 +707,15 @@ body.split-layout {
 	"footer footer footer footer";
 	grid-template-columns: 0rem 5fr 5fr 0rem;
 
-	& #masthead {
+	#masthead {
 		margin-left: 1rem;
 	}
 
-	& nav {
+	nav {
 		margin-right: 1rem;
 	}
 
-	& section#main {
+	section#main {
 		display: grid;
 		grid-template:
 		". in-disclaim ."
@@ -724,23 +724,23 @@ body.split-layout {
 		grid-template-columns: 1rem 1fr 1rem;
 		column-gap: 0rem;
 
-		& section#in-game-disclaimer {
+		section#in-game-disclaimer {
 			grid-area: in-disclaim;
 		}
 
-		& section#in-game {
+		section#in-game {
 			grid-area: in;
 			margin-bottom: 2em;
 			display: grid;
 			grid-template: ". ingame .";
 			grid-template-columns: 1rem 1fr 1rem;
 
-			& div.inner {
+			div.inner {
 				grid-area: ingame;
 			}
 		}
 
-		& section#out-of-game {
+		section#out-of-game {
 			grid-area: out;
 		}
 	}
@@ -750,30 +750,30 @@ body.split-layout {
 
 body#eskhaton {
 
-	& section#opal, & section#cults {
+	section#opal, section#cults {
 		margin-top: 1em;
 	}
 
-	& section#opal {
+	section#opal {
 		grid-area: opal;
 	}
 
-	& section#cults {
+	section#cults {
 		grid-area: cults;
 	}
 
-	& section#in-game {
+	section#in-game {
 		background: #fff;
 		background: linear-gradient(180deg, #d3ccba 0%, #f7f0dc 50%);
 		color: #000;
 		padding: 2em 0;
 
 		/* the section is dark-on-light; headings must drop the global white */
-		& :is(h1, h2, h3, h4, h5, h6) {
+		:is(h1, h2, h3, h4, h5, h6) {
 			color: inherit;
 		}
 
-		& section#opal::before {
+		section#opal::before {
 			background: url('../i/events/eskhaton/feather.png') center center no-repeat;
 			background-size: contain;
 			content: " ";
@@ -784,7 +784,7 @@ body#eskhaton {
 			margin: 0 auto 1em auto;
 		}
 
-		& section#cults:before {
+		section#cults:before {
 			background: transparent url('../i/events/eskhaton/eskhaton_sigils_horizontal.png') center center no-repeat;
 			background-size: contain;
 			content: " ";
@@ -795,20 +795,20 @@ body#eskhaton {
 			margin: 0 auto 1em 0;
 		}
 
-		& section#salutation, & section#signature, & section#cults h3 {
+		section#salutation, section#signature, section#cults h3 {
 			font-family: var(--text-eskhaton);
 			text-transform: none;
 			font-weight: normal;
 			font-size: 150%;
 		}
 
-		& section#opal {
+		section#opal {
 
-			& section#salutation p, & section#signature p {
+			section#salutation p, section#signature p {
 				margin: 0;
 			}
 
-			& section#signature {
+			section#signature {
 
 				margin-left: 50%;
 				margin-top: 1em;
@@ -822,15 +822,15 @@ body#eskhaton {
 				}
 			}
 
-			& section#main-text p {
+			section#main-text p {
 				text-indent: 2em;
 				margin-bottom: 0;
 			}
 		}
 
-		& section#cults {
+		section#cults {
 
-			& p:first-letter {
+			p:first-letter {
 				float: left;
 				font-size: 350%;
 				margin: 0.10em 0.15em 0 0;
@@ -843,12 +843,12 @@ body#eskhaton {
 				border: 0.09em solid #ccc;
 			}
 
-			& br.mobile {
+			br.mobile {
 				display: none;
 			}
 		}
 
-		& section#cults section#mareen p:first-letter {
+		section#cults section#mareen p:first-letter {
 
 			color: #323b56;
 			border-color: #323b56;
@@ -856,7 +856,7 @@ body#eskhaton {
 			background-size: cover;
 		}
 
-		& section#cults section#extant p:first-letter {
+		section#cults section#extant p:first-letter {
 
 			color: #eaf1e4;
 			border-color: #9fa09e;
@@ -864,7 +864,7 @@ body#eskhaton {
 			background-size: cover;
 		}
 
-		& section#cults section#seekers p:first-letter {
+		section#cults section#seekers p:first-letter {
 
 			color: #e0e1d4;
 			border-color: #333;
@@ -872,7 +872,7 @@ body#eskhaton {
 			background-size: cover;
 		}
 
-		& section#cults section#expositors p:first-letter {
+		section#cults section#expositors p:first-letter {
 
 			color: #b2274c;
 			border-color: #c22f57;
@@ -880,7 +880,7 @@ body#eskhaton {
 			background-size: cover;
 		}
 
-		& section#cults section#progenus p:first-letter {
+		section#cults section#progenus p:first-letter {
 
 			color: #81b1e4;
 			border-color: #6887a9;
@@ -897,24 +897,24 @@ body#acog {
 	--color-letter-accent: #ed152e;
 	--color-letter-text: #472529;
 
-	& section#in-game {
+	section#in-game {
 		background: gray url('../i/events/acog/nuke.jpg') center center no-repeat;
 		background-size: cover;
 		color: var(--color-letter-text);
 		overflow: hidden;
 
-		& div.inner {
+		div.inner {
 			position: relative;
 			display: flex;
 			flex-direction: column;
 			margin-top: 10em;
 		}
 
-		& h2, & h3, & p {
+		h2, h3, p {
 			font-family: "Courier New", "Courier", monospace;
 		}
 
-		& div.letter {
+		div.letter {
 			width: 25em;
 			padding: 1em;
 			border: 10px solid var(--color-letter-accent);
@@ -923,33 +923,33 @@ body#acog {
 			transform: rotate(10deg);
 			justify-self: flex-start;
 
-			& h2, & h3 {
+			h2, h3 {
 				background: var(--color-letter-accent);
 				color: #fff;
 				text-align: center;
 				margin: 0;
 			}
 
-			& h3 {
+			h3 {
 				margin-bottom: 1em;
 			}
 
-			& p {
+			p {
 				font-size: 90%;
 			}
 
-			& strong {
+			strong {
 				font-weight: normal;
 				border-bottom: 1px solid var(--color-letter-text);
 			}
 
-			& span {
+			span {
 				color: black;
 				background: black;
 			}
 		}
 
-		& img.badge {
+		img.badge {
 			width: 30%;
 			height: auto; /* 500x780; a fixed % on both axes stretches it */
 			background: transparent;
@@ -969,14 +969,14 @@ body#seance section#in-game {
 	color: #efe8e0;
 	padding: 2em 0;
 
-	& h2, & h3 {
+	h2, h3 {
 		font-family: var(--text-main);
 		text-transform: none;
 		font-weight: normal;
 		font-style: italic;
 	}
 
-	& img.ames_photo {
+	img.ames_photo {
 		width: 10em;
 		height: auto;
 		float: right;
@@ -988,7 +988,7 @@ body#seance section#in-game {
 		box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
 	}
 
-	& p.author {
+	p.author {
 		display: block;
 		position: relative;
 		margin-left: 33%;
@@ -1011,17 +1011,17 @@ body#daedalus section#in-game {
 	background: black url('../i/events/daedalus/daedalus-splash.jpg') center center no-repeat;
 	background-size: cover;
 
-	& div.inner {
+	div.inner {
 		color: #fff;
 	}
 
-	& h2 {
+	h2 {
 		font-size: 280%;
 		text-align: center;
 		margin-bottom: 1em;
 	}
 
-	& p {
+	p {
 		font-size: 120%;
 		margin: 0;
 	}
@@ -1033,7 +1033,7 @@ body#haunting section#hero, body#miskatonic section#hero {
 
 	margin: 0 0 1em 0;
 
-	& img {
+	img {
 		width: 100%;
 		height: auto;
 	}
@@ -1053,7 +1053,7 @@ body#neonvoid84 {
 	background: #070C23 url('../i/events/neonvoid84/neon_bg.jpg') center top;
 	background-size: contain;
 
-	& .neonvoid84-logo img {
+	.neonvoid84-logo img {
 		border: none;
 		background: transparent;
 		background: radial-gradient(ellipse 60% 40% at center, #D825D1aa 10%, transparent 80%);
@@ -1064,21 +1064,21 @@ body#neonvoid84 {
 	}
 
 	/* scoped to #main: a bare `img` here also catches the masthead logo */
-	& section#main img {
+	section#main img {
 		margin-bottom: 1em;
 	}
 
-	& .neonvoid84-text {
+	.neonvoid84-text {
 		margin-top: 2rem;
 
-		& p.tagline {
+		p.tagline {
 			font-family: "DM Sans";
 			font-weight: 100;
 			font-size: 200%;
 			color: #A8F9DE;
 			text-shadow: 0px 1px 10px #A8F9DE;
 
-			& strong {
+			strong {
 				font-weight: 900;
 			}
 		}
@@ -1090,7 +1090,7 @@ body#neonvoid84 {
 		}
 	}
 
-	& footer {
+	footer {
 		background: transparent;
 	}
 }
@@ -1123,24 +1123,24 @@ nav {
 	font-family: var(--text-aux);
 	align-self: center;
 
-	& ul {
+	ul {
 		list-style: none;
 	}
 
-	& li {
+	li {
 		margin: 0;
 	}
 
-	& li a {
+	li a {
 		border: none;
 		color: var(--color-text-menu);
 	}
 
-	& li.active a {
+	li.active a {
 		font-weight: bold;
 	}
 
-	& li.active ul a {
+	li.active ul a {
 		font-weight: normal;
 		color: var(--color-text-menu);
 	}
@@ -1177,11 +1177,11 @@ nav {
 		js/main.js toggles .hidden on the open button when the overlay opens.
 		Without this it stays visible through the overlay's 0.25s fade-in.
 		*/
-		& a.menu-toggle.hidden {
+		a.menu-toggle.hidden {
 			opacity: 0;
 		}
 
-		& ul.main li.menu-toggle {
+		ul.main li.menu-toggle {
 			text-align: right;
 			display: flex;
 			flex-direction: row-reverse;
@@ -1191,40 +1191,40 @@ nav {
 			margin: 0 0.5em 1em 0;
 		}
 
-		& ul.main a {
+		ul.main a {
 			display: flex;
 			padding: 0.5em calc(var(--border-width) * 4);
 		}
 
-		& ul.main li {
+		ul.main li {
 			border-top: 1px solid #000;
 		}
 
-		& ul.main > li, & ul.contact-sub {
+		ul.main > li, ul.contact-sub {
 			background-image: linear-gradient(90deg, var(--color-link-main) var(--border-width), var(--color-menu-overlay-border) var(--border-width));
 		}
 
-		& ul.main li.active {
+		ul.main li.active {
 			background-image: linear-gradient(90deg, var(--color-link-main) var(--border-width), var(--color-link-main) var(--border-width));
 
-			& a {
+			a {
 				color: #000;
 			}
 
-			& a.facebook, & a.discord, & a.email {
+			a.facebook, a.discord, a.email {
 				color: var(--color-text-menu);
 			}
 		}
 
-		& ul.main > li:last-child {
+		ul.main > li:last-child {
 			border-bottom: 1px solid #000;
 		}
 
-		& ul.main ul li {
+		ul.main ul li {
 			padding-left: calc(var(--border-width) * 2);
 		}
 
-		& ul.about li a:before {
+		ul.about li a:before {
 			display: flex;
 			content: "\21B3";
 			width: 0.75em;
@@ -1245,22 +1245,22 @@ nav {
 		font-size: 90%;
 		display: flex;
 
-		& a.menu-toggle, & ul.main li.menu-toggle {
+		a.menu-toggle, ul.main li.menu-toggle {
 			display: none;
 		}
 
-		& ul {
+		ul {
 			border: none;
 		}
 
-		& ul.main {
+		ul.main {
 			width: 100%;
 			display: flex;
 			justify-content: space-around;
 			background: rgba(0, 0, 0, 0.3);
 			border-radius: 0.5em;
 
-			& li {
+			li {
 				flex: 0 1 auto;
 				position: relative;
 			}
@@ -1271,38 +1271,38 @@ nav {
 			nav li a (0,0,3). This stronger selector is what keeps the pill
 			border off nav links.
 			*/
-			& a {
+			a {
 				border: none;
 				color: var(--color-text-menu);
 				display: block;
 				padding: 0.5em 0.65em;
 			}
 
-			& li.active a {
+			li.active a {
 				color: #fff;
 			}
 
-			& li.active ul a {
+			li.active ul a {
 				font-weight: normal;
 				color: var(--color-text-menu);
 			}
 
-			& a.facebook, & a.discord, & a.email {
+			a.facebook, a.discord, a.email {
 				display: flex;
 			}
 		}
 
-		& ul.main li > ul {
+		ul.main li > ul {
 			display: none;
 			border: none;
 			z-index: 99;
 
-			& li:hover {
+			li:hover {
 				background: rgba(0, 0, 0, 0.3);
 			}
 		}
 
-		& ul.main > li:hover {
+		ul.main > li:hover {
 			background: var(--color-link-main);
 			border-radius: 0.5em;
 			
@@ -1311,7 +1311,7 @@ nav {
 			}
 		}
 
-		& ul.main li:hover > ul {
+		ul.main li:hover > ul {
 			display: block;
 			position: absolute;
 			top: 100%;
@@ -1320,24 +1320,24 @@ nav {
 			padding: 0;
 			white-space: nowrap;
 
-			& li {
+			li {
 				background: var(--color-menu);
 			}
 
-			& li:hover {
+			li:hover {
 				background: var(--color-link-main);
 
-				& a {
+				a {
 					color: rgba(0, 0, 0, 0.7);
 				}
 			}
 
-			& li:first-child {
+			li:first-child {
 				margin-top: 0.5em;
 				border-radius: 0.5em 0.5em 0 0;
 			}
 
-			& li:last-child {
+			li:last-child {
 				border-radius: 0 0 0.5em 0.5em;
 			}
 
@@ -1347,9 +1347,9 @@ nav {
 		}
 
 		/* hover lights the icons up; the unhovered glyphs come from :social icons */
-		& a.facebook:hover { --icon: url('../i/facebook_positive.png'); }
-		& a.discord:hover { --icon: url('../i/discord_positive.png'); }
-		& a.email:hover { --icon: url('../i/email_positive.png'); }
+		a.facebook:hover { --icon: url('../i/facebook_positive.png'); }
+		a.discord:hover { --icon: url('../i/discord_positive.png'); }
+		a.email:hover { --icon: url('../i/email_positive.png'); }
 	}
 }
 
@@ -1379,7 +1379,7 @@ The one exception is {body#home section#main section#events}, which has some min
 	body#acog section#main section#in-game div.inner {
 		padding-left: 5em;
 
-		& img.badge {
+		img.badge {
 			width: 50%;
 			margin-left: -6em;
 		}
@@ -1395,7 +1395,7 @@ The one exception is {body#home section#main section#events}, which has some min
 	body#acog section#main section#in-game div.inner {
 		padding-left: 2em;
 
-		& img.badge {
+		img.badge {
 			width: 45%;
 			margin-left: -1em;
 		}
@@ -1420,11 +1420,11 @@ The one exception is {body#home section#main section#events}, which has some min
 
 	section#masthead {
 
-		& img.logo-one-line {
+		img.logo-one-line {
 			display: block;
 		}
 
-		& img.logo-two-line {
+		img.logo-two-line {
 			display: none;
 		}
 	}
@@ -1474,14 +1474,14 @@ The one exception is {body#home section#main section#events}, which has some min
 	body.split-layout section#main {
 		grid-template-columns: 2rem 1fr 2rem;
 
-		& section#in-game {
+		section#in-game {
 			grid-template-columns: 2rem 1fr 2rem;
 		}
 	}
 
 	body#home {
 
-		& section#main {
+		section#main {
 			display: grid;
 			grid-template:
 			"hero hero hero"
@@ -1492,31 +1492,31 @@ The one exception is {body#home section#main section#events}, which has some min
 			grid-template-columns: 2rem 1fr 2rem;
 		}
 
-		& section#events h2 {
+		section#events h2 {
 			margin-left: 2rem;
 		}
 
-		& div.event-list {
+		div.event-list {
 			display: grid;
 			grid-template-columns: 1fr 1fr;
 			gap: 0;
 			border-top: 1px solid var(--color-text-main);
 
-			& div.event {
+			div.event {
 				margin-bottom: 0;
 				padding: 0;
 				border: 0;
 
-				& div.blurb {
+				div.blurb {
 					padding: 1rem 2rem;
 				}
 
-				& h3 {
+				h3 {
 					font-size: 180%;
 					margin-bottom: 0.25em;
 				}
 
-				& p {
+				p {
 					font-size: 85%;
 				}
 			}
@@ -1528,7 +1528,7 @@ The one exception is {body#home section#main section#events}, which has some min
 		flex-direction: row-reverse;
 		align-items: flex-end;
 
-		& img.badge {
+		img.badge {
 			width: 30%;
 			height: auto; /* 500x780; a fixed % on both axes stretches it */
 			margin: 0;
@@ -1548,14 +1548,14 @@ The one exception is {body#home section#main section#events}, which has some min
 	}
 
 	body#eskhaton {
-		& section#in-game div.inner {
+		section#in-game div.inner {
 			display: grid;
 			grid-template: ". opal . cults .";
 			grid-template-columns: 1fr fit-content(470px) 1em fit-content(670px) 1fr;
 			column-gap: 0;
 		}
 
-		& section#cults {
+		section#cults {
 			font-size: 80%;
 		}
 	}
@@ -1587,11 +1587,11 @@ The one exception is {body#home section#main section#events}, which has some min
 
 	section#masthead {
 
-		& img.logo-two-line {
+		img.logo-two-line {
 			display: block;
 		}
 
-		& img.logo-one-line {
+		img.logo-one-line {
 			display: none;
 		}
 	}
@@ -1613,15 +1613,15 @@ The one exception is {body#home section#main section#events}, which has some min
 		grid-template-columns: 1fr fit-content(var(--width-minor-column)) var(--width-major-column) 1fr;
 		column-gap: var(--width-desktop-gap);
 
-		& #masthead {
+		#masthead {
 			margin-left: 0;
 		}
 
-		& nav {
+		nav {
 			margin-right: 0;
 		}
 
-		& section#main {
+		section#main {
 			grid-template:
 			"hero"
 			"intro"
@@ -1630,45 +1630,45 @@ The one exception is {body#home section#main section#events}, which has some min
 			"about";
 		}
 
-		& section#hero img {
+		section#hero img {
 			border-width: 1px;
 			padding: 1px;
 		}
 
-		& section#events {
+		section#events {
 
-			& h2 {
+			h2 {
 				margin-left: 0;
 				border: none;
 			}
 
-			& div.event-list {
+			div.event-list {
 				gap: 1em;
 				border: none;
 			}
 
-			& div.event {
+			div.event {
 				border: 1px solid var(--color-img-border);
 				background: #000;
 				padding: 1px;
 			}
 
-			& div.blurb {
+			div.blurb {
 				padding: 1em;
 			}
 
-			& div.blurb p {
+			div.blurb p {
 				font-size: 80%;
 			}
 		}
 	}
 
 	body#team {
-		& div#principals {
+		div#principals {
 			grid-template-columns: 1fr 1fr;
 			column-gap: 2em;
 
-			& p {
+			p {
 				font-size: 80%;
 			}
 		}
@@ -1682,7 +1682,7 @@ The one exception is {body#home section#main section#events}, which has some min
 		grid-template-columns: 1fr fit-content(var(--width-minor-column)) var(--width-major-column) 1fr;
 		column-gap: var(--width-desktop-gap);
 
-		& section#main {
+		section#main {
 			display: grid;
 			grid-template:
 			". in-disclaim ."
@@ -1691,7 +1691,7 @@ The one exception is {body#home section#main section#events}, which has some min
 			grid-template-columns: 1fr fit-content(var(--width-desktop-full)) 1fr;
 			column-gap: 0rem;
 
-			& section#in-game {
+			section#in-game {
 				grid-template-columns: 1fr var(--width-desktop-full) 1fr;
 			}
 		}
