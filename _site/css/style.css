@@ -1101,8 +1101,11 @@ body#neonvoid84 {
 
 Styles for the main nav menu.
 
-There are two sets of style rules, defined using mutually exclusive media queries.
-The two rule sets do NOT inherit from each other. This reduces rule confusion but adds some duplicate rules.
+Declarations common to both layouts live in the shared `nav` rule below.
+Each media query then adds only what its own layout needs. The two queries stay
+mutually exclusive, so neither layout can leak into the other; only the shared
+base is inherited, and it is deliberately kept to low-specificity selectors so
+either block can override it.
 
 Mobile
 - used when the device window is <= 1024px
@@ -1114,38 +1117,42 @@ Desktop
 
 */
 
+/* :: shared by both layouts */
+
+nav {
+	font-family: var(--text-aux);
+	align-self: center;
+
+	& ul {
+		list-style: none;
+	}
+
+	& li {
+		margin: 0;
+	}
+
+	& li a {
+		border: none;
+		color: var(--color-text-menu);
+	}
+
+	& li.active a {
+		font-weight: bold;
+	}
+
+	& li.active ul a {
+		font-weight: normal;
+		color: var(--color-text-menu);
+	}
+}
+
 /* :: mobile styles */
 
 @media screen and (max-width: 1024px) {
 
 	nav {
 		--border-width: 0.25rem;
-		font-family: var(--text-aux);
 		font-size: 120%;
-		align-self: center;
-
-		& ul {
-			list-style: none;
-		}
-
-		& li {
-			margin: 0;
-		}
-
-		& li a {
-			border: none;
-			color: var(--color-text-menu);
-		}
-
-		& li.active a {
-			font-weight: bold;
-			color: #fff;
-		}
-
-		& li.active ul a {
-			font-weight: normal;
-			color: var(--color-text-menu);
-		}
 
 		& > ul.main {
 			display: block;
@@ -1166,6 +1173,14 @@ Desktop
 			}
 		}
 
+		/*
+		js/main.js toggles .hidden on the open button when the overlay opens.
+		Without this it stays visible through the overlay's 0.25s fade-in.
+		*/
+		& a.menu-toggle.hidden {
+			opacity: 0;
+		}
+
 		& ul.main li.menu-toggle {
 			text-align: right;
 			display: flex;
@@ -1175,54 +1190,47 @@ Desktop
 			border-top: none;
 			margin: 0 0.5em 1em 0;
 		}
-		
-		ul.main a {
+
+		& ul.main a {
 			display: flex;
 			padding: 0.5em calc(var(--border-width) * 4);
-
 		}
-		
-		ul.main li {
+
+		& ul.main li {
 			border-top: 1px solid #000;
 		}
-		
-		ul.main > li, ul.contact-sub {
+
+		& ul.main > li, & ul.contact-sub {
 			background-image: linear-gradient(90deg, var(--color-link-main) var(--border-width), var(--color-menu-overlay-border) var(--border-width));
 		}
-		
-		ul.main li.active {
+
+		& ul.main li.active {
 			background-image: linear-gradient(90deg, var(--color-link-main) var(--border-width), var(--color-link-main) var(--border-width));
-			
-			a {
+
+			& a {
 				color: #000;
 			}
+
+			& a.facebook, & a.discord, & a.email {
+				color: var(--color-text-menu);
+			}
 		}
-		
-		ul.main > li:last-child {
+
+		& ul.main > li:last-child {
 			border-bottom: 1px solid #000;
 		}
-		
-		ul.main ul li {
+
+		& ul.main ul li {
 			padding-left: calc(var(--border-width) * 2);
 		}
-		
-		ul.about li a:before {
+
+		& ul.about li a:before {
 			display: flex;
 			content: "\21B3";
 			width: 0.75em;
 			height: 1em;
 			margin-right: 0.5em;
 			background-size: contain;
-		}
-
-		& a.facebook, & a.discord, & a.email {
-			display: flex;
-		}
-		
-		ul.main li.active {
-			a.facebook, a.discord, a.email {
-				color: var(--color-text-menu);
-			}
 		}
 	}
 
@@ -1234,10 +1242,8 @@ Desktop
 
 	nav {
 
-		font-family: var(--text-aux);
 		font-size: 90%;
 		display: flex;
-		align-self: center;
 
 		& a.menu-toggle, & ul.main li.menu-toggle {
 			display: none;
@@ -1245,7 +1251,6 @@ Desktop
 
 		& ul {
 			border: none;
-			list-style: none;
 		}
 
 		& ul.main {
@@ -1258,10 +1263,14 @@ Desktop
 			& li {
 				flex: 0 1 auto;
 				position: relative;
-				margin: 0;
-				
 			}
 
+			/*
+			border/colour are repeated from the shared base on purpose: both nav
+			toggles carry .button, and a.button (0,1,1) outranks the base's
+			nav li a (0,0,3). This stronger selector is what keeps the pill
+			border off nav links.
+			*/
 			& a {
 				border: none;
 				color: var(--color-text-menu);
@@ -1271,7 +1280,6 @@ Desktop
 
 			& li.active a {
 				color: #fff;
-				font-weight: bold;
 			}
 
 			& li.active ul a {
@@ -1422,7 +1430,6 @@ The one exception is {body#home section#main section#events}, which has some min
 	}
 
 	body#home nav, body.page nav {
-		align-self: center;
 		margin-bottom: 0;
 	}
 
