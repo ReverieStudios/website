@@ -11,19 +11,11 @@ $(document).ready(function() {
 	    });
 	}
 	
-	function set_lightbox(thumb_width, thumb_height, full_source) {
+	// A real <img> rather than a background image, so .content shrink-wraps
+	// it and the controls stay directly above the picture.
+	function set_lightbox(full_source) {
 		
-		let aspect_ratio = thumb_width / thumb_height
-		let content_width = $('#lightbox .content').width()
-		
-		$("#lightbox .content").css({
-			'width': content_width, 
-			'height': content_width / aspect_ratio,
-			'background-image': "url('" + full_source + "')",
-			'background-size': 'contain',
-			'background-position': 'center center',
-			'background-repeat': 'no-repeat'
-		})
+		$("#lightbox .content").html($('<img>').attr({ src: full_source, alt: '' }))
 	}
 	
 	$('.menu-toggle').click(function(e) {
@@ -47,22 +39,20 @@ $(document).ready(function() {
 			
 			return {
 				current_source: $(this).find('a').attr('href'),
-				next_source: $(this).attr('data-image-next'),
-				width: $(this).find('img').width(),
-				height: $(this).find('img').height()
+				next_source: $(this).attr('data-image-next')
 			}
 		}).get()
 				
 		//preload(gallery_images.map(x => x.current_source))
 		let this_image = gallery_images[current_index]
-		set_lightbox(this_image.width, this_image.height, this_image.current_source)
+		set_lightbox(this_image.current_source)
 	})
 	
 	$('#lightbox #controls .next').click(function(e) {
 		e.preventDefault()
 		current_index = (current_index + 1) % gallery_images.length
 		let this_image = gallery_images[current_index]
-		set_lightbox(this_image.width, this_image.height, this_image.current_source)
+		set_lightbox(this_image.current_source)
 	})
 	
 	$('#lightbox #controls .prev').click(function(e) {
@@ -70,13 +60,13 @@ $(document).ready(function() {
 		current_index = (current_index - 1) % gallery_images.length
 		current_index = current_index == -1 ? gallery_images.length - 1 : current_index
 		let this_image = gallery_images[current_index]
-		set_lightbox(this_image.width, this_image.height, this_image.current_source)
+		set_lightbox(this_image.current_source)
 	})
 	
 	$('#lightbox .close').click(function(e) {
 		e.preventDefault()
 		$('#lightbox').toggleClass('active')
-		$('#lightbox .content').css('background', 'none')
+		$('#lightbox .content').empty()
 	})
 	
 	// keyboard controls
@@ -90,14 +80,14 @@ $(document).ready(function() {
 		  if (event.key == 'Esc' || event.key == 'Escape') {
 			  event.preventDefault()
 			  $('#lightbox').toggleClass('active')
-			  $('#lightbox .content').css('background', 'none')
+			  $('#lightbox .content').empty()
 		  }
 		  
 		  if (event.key == 'ArrowRight' || event.key == 'Right') {
 			  event.preventDefault()
 			  current_index = (current_index + 1) % gallery_images.length
 			  let this_image = gallery_images[current_index]
-			  set_lightbox(this_image.width, this_image.height, this_image.current_source)
+			  set_lightbox(this_image.current_source)
 		  }
 		  
 		  if (event.key == 'ArrowLeft' || event.key == 'Left') {
@@ -105,7 +95,7 @@ $(document).ready(function() {
 			  current_index = (current_index - 1) % gallery_images.length
 			  current_index = current_index == -1 ? gallery_images.length - 1 : current_index
 			  let this_image = gallery_images[current_index]
-			  set_lightbox(this_image.width, this_image.height, this_image.current_source)
+			  set_lightbox(this_image.current_source)
 		  } 
 	})
 })

@@ -161,7 +161,7 @@ img {
 
 img.sub-image {
 	float: right;
-	width: clamp(25%, 33%, 50%);
+	width: clamp(33%, 40vw, 50%);
 	height: auto;
 	margin: 0 0 0.5em 0.5em;
 }
@@ -516,14 +516,13 @@ div#lightbox {
 	height: 100vh;
 	left: 100%;
 	top: 0;
-	background: black;
-	background: rgba(0, 0, 0, 0.8);
+	background: rgba(0, 0, 0, 1);
 	z-index: 1000;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 
-	& div#controls, & div.content, & div.caption {
+	& div#controls, & div.caption {
 		flex: 0 0 auto;
 		margin-bottom: 10px;
 	}
@@ -532,16 +531,38 @@ div#lightbox {
 		left: 0;
 	}
 
+	/*
+	Shrink-wraps the image, so the controls sit directly above the picture
+	rather than at the top of the screen. `flex: 0 1 auto` with min-height:0
+	still lets it shrink into whatever the controls and caption leave, which
+	is what lets tall images use the full height on mobile.
+	*/
 	& div.content {
 		background: transparent;
-		max-height: 75%;
+		flex: 0 1 auto;
+		min-height: 0;
+		display: flex;
+		justify-content: center;
+		margin-bottom: 0.5em;
+
+		& img {
+			max-width: 100%;
+			max-height: 100%;
+			object-fit: contain;
+			border: none;
+			padding: 0;
+			background: transparent;
+		}
 	}
 
 	& div#controls {
 		display: flex;
-		justify-content: space-between;
-		width: 50%;
-		margin: 0 auto 0.5em auto;
+		gap: 3em;
+		justify-content: center;
+		width: 100dvw;
+		margin: 0 auto 0 auto;
+		background: #000;
+		padding: 1em 0;
 
 		& a {
 			flex: 0 0 auto;
@@ -610,10 +631,9 @@ body#team {
 
 	& ul.staff-info {
 		font-family: var(--text-aux);
-		font-size: 80%;
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.25em 0.5em;
+		gap: 0.1em 0.5em;
 		list-style: none;
 		margin: 0 0 1em 0;
 
@@ -743,6 +763,11 @@ body#eskhaton {
 		background: linear-gradient(180deg, #d3ccba 0%, #f7f0dc 50%);
 		color: #000;
 		padding: 2em 0;
+
+		/* the section is dark-on-light; headings must drop the global white */
+		& :is(h1, h2, h3, h4, h5, h6) {
+			color: inherit;
+		}
 
 		& section#opal::before {
 			background: url('../i/events/eskhaton/feather.png') center center no-repeat;
@@ -922,7 +947,7 @@ body#acog {
 
 		& img.badge {
 			width: 30%;
-			height: 55%;
+			height: auto; /* 500x780; a fixed % on both axes stretches it */
 			background: transparent;
 			border: none;
 			margin-top: -6em;
@@ -1413,13 +1438,19 @@ The one exception is {body#home section#main section#events}, which has some min
 		"main main main main"
 		"footer footer footer footer";
 		grid-template-columns: 2rem 5fr 1fr 2rem;
+	}
 
-		& section#main {
+	/*
+	Deliberately NOT nested inside the grouped rule above: nesting under a
+	selector list compiles to :is(body#home, body.split-layout), which takes
+	its specificity from the id and would outrank the @1025 rules below,
+	leaving #out-of-game and #in-game at full browser width.
+	*/
+	body.split-layout section#main {
+		grid-template-columns: 2rem 1fr 2rem;
+
+		& section#in-game {
 			grid-template-columns: 2rem 1fr 2rem;
-
-			& section#in-game {
-				grid-template-columns: 2rem 1fr 2rem;
-			}
 		}
 	}
 
@@ -1474,7 +1505,7 @@ The one exception is {body#home section#main section#events}, which has some min
 
 		& img.badge {
 			width: 30%;
-			height: 55%;
+			height: auto; /* 500x780; a fixed % on both axes stretches it */
 			margin: 0;
 		}
 	}
