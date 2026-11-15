@@ -1345,7 +1345,7 @@ Desktop
 		}
 		
 		ul.main li.active {
-			background-image: linear-gradient(90deg, transparent var(--border-width), var(--color-link-main) var(--border-width));
+			background-image: linear-gradient(90deg, var(--color-link-main) var(--border-width), var(--color-link-main) var(--border-width));
 			
 			a {
 				color: #000;
