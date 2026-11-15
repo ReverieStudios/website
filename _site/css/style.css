@@ -46,6 +46,15 @@
 	box-sizing: border-box; /* adding borders/padding will not extend boxes */
 }
 
+/*
+Always reserve the scrollbar's space, so a short page (Contact) centres its
+grid in the same width as one that scrolls. Without this the whole layout
+shifts right by half the scrollbar width whenever no scrollbar is present.
+*/
+html {
+	scrollbar-gutter: stable;
+}
+
 body {
 	background: var(--color-background-main);
 	background-image: linear-gradient(180deg, var(--color-background-shade) 0px, var(--color-background-main) 300px, var(--color-background-main));
@@ -297,7 +306,9 @@ body.page {
 	". masthead nav ."
 	". main main ."
 	"footer footer footer footer";
-	grid-template-columns: 2rem 5fr 5fr 2rem;
+	/* 1rem to match the inset body#home and body.split-layout apply inside
+	   their own section#main, so every page shares one phone gutter */
+	grid-template-columns: 1rem 5fr 5fr 1rem;
 	padding: 2em 0 0 0;
 	column-gap: 0;
 
@@ -569,16 +580,11 @@ div#lightbox {
 			position: relative;
 			width: 2em;
 			height: 2em;
-			gap: 1em;
 			display: block;
 			overflow: hidden;
 			border: none;
 			text-indent: 100%;
 			color: transparent;
-
-			&:first-child {
-				margin-left: 0;
-			}
 
 			&:before {
 				content: " ";
@@ -684,13 +690,11 @@ body#about-larp blockquote {
 
 /* :saturnalia */
 
-body#saturnalia {
-
-	& img {
-		width: 100%;
-		height: auto;
-		margin-bottom: 1em;
-	}
+/* scoped to #main: a bare `img` here also catches the masthead logo */
+body#saturnalia section#main img {
+	width: 100%;
+	height: auto;
+	margin-bottom: 1em;
 }
 
 /* :event in-game / out-game format */
@@ -1037,7 +1041,8 @@ body#haunting section#hero, body#miskatonic section#hero {
 
 /* :event - fracture, convolution */
 
-body#fracture img, body#convolution img {
+/* scoped to #main: a bare `img` here also catches the masthead logo */
+body#fracture section#main img, body#convolution section#main img {
 	margin-bottom: 1em;
 }
 
@@ -1058,7 +1063,8 @@ body#neonvoid84 {
 		margin: 0 auto;
 	}
 
-	& img {
+	/* scoped to #main: a bare `img` here also catches the masthead logo */
+	& section#main img {
 		margin-bottom: 1em;
 	}
 
@@ -1354,10 +1360,6 @@ The one exception is {body#home section#main section#events}, which has some min
 	body {
 		font-size: 12px;
 	}
-
-	body#neonvoid84 .button {
-		font-size: 110% !important;
-	}
 }
 
 @media screen and (min-width: 375px) {
@@ -1438,6 +1440,22 @@ The one exception is {body#home section#main section#events}, which has some min
 		"main main main main"
 		"footer footer footer footer";
 		grid-template-columns: 2rem 5fr 1fr 2rem;
+	}
+
+	/*
+	The 1rem insets in the base rules are for the phone grid, which has no side
+	gutters of its own. From 768px up the grid supplies 2rem gutters, so drop
+	them - otherwise the masthead renders 1rem narrower than on a body.page
+	page, and the nav, centred against the shorter logo, sits ~1.3px high.
+	Written flat rather than nested, so the grouped selector above does not
+	turn these into :is() rules that outrank the base declarations by id.
+	*/
+	body#home #masthead, body.split-layout #masthead {
+		margin-left: 0;
+	}
+
+	body#home nav, body.split-layout nav {
+		margin-right: 0;
 	}
 
 	/*
@@ -1547,7 +1565,15 @@ The one exception is {body#home section#main section#events}, which has some min
 		". masthead nav ."
 		". main main ."
 		"footer footer footer footer";
-		grid-template-columns: 1fr fit-content(var(--width-minor-column)) fit-content(var(--width-major-column)) 1fr;
+		/*
+		The major column is a fixed width, not fit-content: section#main spans
+		columns 2-3, so a fit-content track lets page content size the column.
+		A sparse page (404) then fails to push it to its cap and the 1fr
+		gutters absorb the slack, shifting the masthead right. The minor column
+		stays fit-content so it can absorb the squeeze just above 1025px
+		instead of overflowing.
+		*/
+		grid-template-columns: 1fr fit-content(var(--width-minor-column)) var(--width-major-column) 1fr;
 		column-gap: var(--width-desktop-gap);
 		padding-top: 4em;
 	}
@@ -1569,7 +1595,15 @@ The one exception is {body#home section#main section#events}, which has some min
 		". masthead nav ."
 		". main main ."
 		"footer footer footer footer";
-		grid-template-columns: 1fr fit-content(var(--width-minor-column)) fit-content(var(--width-major-column)) 1fr;
+		/*
+		The major column is a fixed width, not fit-content: section#main spans
+		columns 2-3, so a fit-content track lets page content size the column.
+		A sparse page (404) then fails to push it to its cap and the 1fr
+		gutters absorb the slack, shifting the masthead right. The minor column
+		stays fit-content so it can absorb the squeeze just above 1025px
+		instead of overflowing.
+		*/
+		grid-template-columns: 1fr fit-content(var(--width-minor-column)) var(--width-major-column) 1fr;
 		column-gap: var(--width-desktop-gap);
 
 		& #masthead {
