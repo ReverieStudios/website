@@ -246,30 +246,8 @@ footer {
 			margin: 0;
 		}
 
-		& a.facebook:before {
-			background: transparent url('../i/facebook_positive.png') center center no-repeat;
-		}
-
-		& a.discord:before {
-			background: transparent url('../i/discord_positive.png') center center no-repeat;
-		}
-
-		& a.email:before {
-			background: transparent url('../i/email_positive.png') center center no-repeat;
-		}
-
 		& a.facebook, & a.discord, & a.email {
-
 			display: flex;
-
-			&:before {
-				display: flex;
-				content: " ";
-				width: 1em;
-				height: 1em;
-				margin-right: 0.5em;
-				background-size: contain;
-			}
 		}
 	}
 
@@ -278,6 +256,38 @@ footer {
 		text-align: center;
 	}
 }
+
+/*
+
+:social icons
+
+The facebook / discord / email links carry an icon as a ::before glyph. The
+geometry is identical in the footer and in both nav variants, so it lives here
+once and each context only picks an image via --icon.
+
+Scoped to footer + nav on purpose: the team page also has `a.email` mailto
+links (inside ul.staff-info) that must NOT get an icon.
+
+*/
+
+:is(footer, nav) :is(a.facebook, a.discord, a.email)::before {
+	display: flex;
+	content: "_";
+	color: transparent;
+	width: 1em;
+	height: 1em;
+	margin-right: 0.5em;
+	background: var(--icon, none) center center no-repeat;
+	background-size: contain;
+}
+
+footer a.facebook { --icon: url('../i/facebook_positive.png'); }
+footer a.discord { --icon: url('../i/discord_positive.png'); }
+footer a.email { --icon: url('../i/email_positive.png'); }
+
+nav a.facebook { --icon: url('../i/facebook_negative.png'); }
+nav a.discord { --icon: url('../i/discord_negative.png'); }
+nav a.email { --icon: url('../i/email_negative.png'); }
 
 /* :generic page */
 
@@ -413,6 +423,11 @@ body#home {
 			padding: 1rem;
 		}
 
+		/*
+		The scrim behind each event blurb. Per-event variants only ever change the
+		angle and the black level, so they set those two custom properties instead
+		of restating the whole gradient. Default is 180deg at 50% black.
+		*/
 		& div.gradient {
 			position: absolute;
 			display: block;
@@ -420,54 +435,46 @@ body#home {
 			left: 0;
 			width: 100%;
 			height: 100%;
+			--grad-angle: 180deg;
+			--grad-alpha: 0.5;
+			background-image: linear-gradient(var(--grad-angle), rgba(0, 0, 0, var(--grad-alpha)), transparent);
 		}
 
 		&.miskatonic .blurb h3 {
 			color: transparent;
 		}
 
-		&.seance div.gradient {
-			background-image: linear-gradient(90deg, black, transparent);
-		}
+		/* haunting + reverie-presents use the 180deg / 0.5 default as-is */
 
-		&.daedalus div.gradient {
-			background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.85) 75%);
-		}
-
-		&.acog div.gradient {
-			background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.75), transparent);
-		}
-
-		&.eskhaton div.gradient {
-			background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.75), transparent);
-		}
-
-		&.haunting div.gradient {
-			background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent);
-		}
-
-		&.reverie-presents div.gradient {
-			background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent);
-		}
-
-		&.saturnalia div.gradient {
-			background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.75), transparent);
-		}
-
-		&.neonvoid84 div.gradient {
-			background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent);
-		}
-
+		&.neonvoid84 div.gradient,
 		&.convolution div.gradient {
-			background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent);
-		}
-
-		&.miskatonic div.gradient {
-			background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.2), transparent);
+			--grad-alpha: 0.4;
 		}
 
 		&.fracture div.gradient {
-			background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent);
+			--grad-alpha: 0.25;
+		}
+
+		&.miskatonic div.gradient {
+			--grad-angle: 0deg;
+			--grad-alpha: 0.2;
+		}
+
+		&.acog div.gradient,
+		&.eskhaton div.gradient,
+		&.saturnalia div.gradient {
+			--grad-angle: 90deg;
+			--grad-alpha: 0.75;
+		}
+
+		&.seance div.gradient {
+			--grad-angle: 90deg;
+			--grad-alpha: 1;
+		}
+
+		/* daedalus is the one exception: a white scrim with two explicit stops */
+		&.daedalus div.gradient {
+			background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.85) 75%);
 		}
 
 		& h3 {
@@ -558,22 +565,13 @@ div#lightbox {
 				left: 0;
 				width: 100%;
 				height: 100%;
-			}
-
-			&.close:before {
-				background: url('../i/close-white.png') center center no-repeat;
+				background: var(--icon, none) center center no-repeat;
 				background-size: contain;
 			}
 
-			&.next:before {
-				background: url('../i/arrow-white-right.png') center center no-repeat;
-				background-size: contain;
-			}
-
-			&.prev:before {
-				background: url('../i/arrow-white-left.png') center center no-repeat;
-				background-size: contain;
-			}
+			&.close { --icon: url('../i/close-white.png'); }
+			&.next { --icon: url('../i/arrow-white-right.png'); }
+			&.prev { --icon: url('../i/arrow-white-left.png'); }
 		}
 	}
 }
@@ -676,7 +674,7 @@ body#saturnalia {
 
 /* :event in-game / out-game format */
 
-body#eskhaton, body#acog, body#seance, body#daedalus {
+body.split-layout {
 
 	grid-template:
 	". masthead nav ."
@@ -999,27 +997,9 @@ body#daedalus section#in-game {
 	}
 }
 
-/* :event - haunting */
+/* :event - haunting, miskatonic */
 
-body#haunting section#hero {
-
-	margin: 0 0 1em 0;
-
-	& img {
-		width: 100%;
-		height: auto;
-	}
-}
-
-/* :event - fracture */
-
-body#fracture img {
-	margin-bottom: 1em;
-}
-
-/* :event - miskatonic */
-
-body#miskatonic section#hero {
+body#haunting section#hero, body#miskatonic section#hero {
 
 	margin: 0 0 1em 0;
 
@@ -1029,9 +1009,9 @@ body#miskatonic section#hero {
 	}
 }
 
-/* :event - convolution */
+/* :event - fracture, convolution */
 
-body#convolution img {
+body#fracture img, body#convolution img {
 	margin-bottom: 1em;
 }
 
@@ -1203,31 +1183,8 @@ Desktop
 			background-size: contain;
 		}
 
-		& a.facebook:before {
-			background: transparent url('../i/facebook_negative.png') center center no-repeat;
-		}
-
-		& a.discord:before {
-			background: transparent url('../i/discord_negative.png') center center no-repeat;
-		}
-
-		& a.email:before {
-			background: transparent url('../i/email_negative.png') center center no-repeat;
-		}
-
 		& a.facebook, & a.discord, & a.email {
-
 			display: flex;
-
-			&:before {
-				display: flex;
-				content: "_";
-				color: transparent;
-				width: 1em;
-				height: 1em;
-				margin-right: 0.5em;
-				background-size: contain;
-			}
 		}
 		
 		ul.main li.active {
@@ -1291,18 +1248,7 @@ Desktop
 			}
 
 			& a.facebook, & a.discord, & a.email {
-
 				display: flex;
-
-				&:before {
-					display: flex;
-					content: "_";
-					color: transparent;
-					width: 1em;
-					height: 1em;
-					margin-right: 0.5em;
-					background-size: contain;
-				}
 			}
 		}
 
@@ -1360,29 +1306,10 @@ Desktop
 			}
 		}
 
-		& a.facebook:before {
-			background: transparent url('../i/facebook_negative.png') center center no-repeat;
-		}
-
-		& a.discord:before {
-			background: transparent url('../i/discord_negative.png') center center no-repeat;
-		}
-
-		& a.email:before {
-			background: transparent url('../i/email_negative.png') center center no-repeat;
-		}
-
-		& a:hover.facebook:before {
-			background: transparent url('../i/facebook_positive.png') center center no-repeat;
-		}
-
-		& a:hover.discord:before {
-			background: transparent url('../i/discord_positive.png') center center no-repeat;
-		}
-
-		& a:hover.email:before {
-			background: transparent url('../i/email_positive.png') center center no-repeat;
-		}
+		/* hover lights the icons up; the unhovered glyphs come from :social icons */
+		& a.facebook:hover { --icon: url('../i/facebook_positive.png'); }
+		& a.discord:hover { --icon: url('../i/discord_positive.png'); }
+		& a.email:hover { --icon: url('../i/email_positive.png'); }
 	}
 }
 
@@ -1479,7 +1406,7 @@ The one exception is {body#home section#main section#events}, which has some min
 		grid-template-columns: 2rem 5fr 1fr 2rem;
 	}
 
-	body#home, body#seance, body#eskhaton, body#acog, body#daedalus {
+	body#home, body.split-layout {
 		grid-template:
 		". masthead nav ."
 		"main main main main"
@@ -1668,13 +1595,13 @@ The one exception is {body#home section#main section#events}, which has some min
 			grid-template-columns: 1fr 1fr;
 			column-gap: 2em;
 
-			& div.contact, & p {
+			& p {
 				font-size: 80%;
 			}
 		}
 	}
 
-	body#eskhaton, body#acog, body#seance, body#daedalus {
+	body.split-layout {
 		grid-template:
 		". masthead nav ."
 		"main main main main"
